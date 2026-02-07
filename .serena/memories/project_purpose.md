@@ -1,0 +1,1 @@
+CraftEngine：用于自定义内容实现的下一代 Minecraft 插件/平台（README）。支持 Bukkit/Paper 等生态，含 core、bukkit、common-files 等多模块。

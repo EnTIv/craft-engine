@@ -1,0 +1,1 @@
+代码结构（根目录）：core/、bukkit/（含 legacy、compatibility、loader 等子模块）、common-files/、client-mod/、libs/、build/、target/、wiki/ 等。

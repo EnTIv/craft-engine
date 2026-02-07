@@ -2,6 +2,7 @@ package net.momirealms.craftengine.bukkit.item.behavior;
 
 import net.momirealms.antigrieflib.Flag;
 import net.momirealms.craftengine.bukkit.api.event.FurnitureAttemptPlaceEvent;
+import net.momirealms.craftengine.bukkit.api.event.FurnitureBypassProtectionEvent;
 import net.momirealms.craftengine.bukkit.api.event.FurniturePlaceEvent;
 import net.momirealms.craftengine.bukkit.entity.furniture.BukkitFurniture;
 import net.momirealms.craftengine.bukkit.entity.furniture.BukkitFurnitureManager;
@@ -159,8 +160,23 @@ public class FurnitureItemBehavior extends ItemBehavior {
                 return InteractionResult.FAIL;
             }
         }
+        boolean bypassProtection = false;
+        if (player != null) {
+            FurnitureBypassProtectionEvent bypassEvent = new FurnitureBypassProtectionEvent(
+                    bukkitPlayer,
+                    customFurniture,
+                    variant,
+                    furnitureLocation.clone(),
+                    context.getHand(),
+                    world.getBlockAt(context.getClickedPos().x(), context.getClickedPos().y(), context.getClickedPos().z())
+            );
+            if (EventUtils.fireAndCheckCancel(bypassEvent)) {
+                return InteractionResult.FAIL;
+            }
+            bypassProtection = bypassEvent.isBypass();
+        }
         // 检查其他插件兼容性
-        if (!BukkitCraftEngine.instance().antiGriefProvider().test(bukkitPlayer, Flag.PLACE, furnitureLocation)) {
+        if (!bypassProtection && !BukkitCraftEngine.instance().antiGriefProvider().test(bukkitPlayer, Flag.PLACE, furnitureLocation)) {
             return InteractionResult.FAIL;
         }
         ContextHolder.Builder contextBuilder = ContextHolder.builder();

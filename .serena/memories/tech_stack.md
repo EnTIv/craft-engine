@@ -1,0 +1,1 @@
+技术栈：Gradle Kotlin DSL 多模块 Java 项目（build.gradle.kts, settings.gradle.kts）。使用 Java/Java-library 插件；依赖 Paper/Spigot 相关仓库、JitPack、Maven Central。核心依赖在 README 中提及 cloud-minecraft、adventure、byte-buddy 等。
