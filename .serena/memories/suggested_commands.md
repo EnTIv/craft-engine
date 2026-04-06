@@ -1,0 +1,1 @@
+Windows 常用命令: .\gradlew.bat build, .\gradlew.bat test, .\gradlew.bat :bukkit:build, git status, git diff。若仅编译某模块可用 :module:compileJava 或 :module:classes。

@@ -1,0 +1,1 @@
+项目用途: CraftEngine，自定义内容引擎（方块/家具/物品等）并提供 Paper 生态 API。技术栈: Java + Gradle 多模块工程；目录含 bukkit、core、common-files、client-mod。结构: 根 build.gradle.kts 管理子模块，README 含 API 依赖示例。
